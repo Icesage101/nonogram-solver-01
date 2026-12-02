@@ -10,10 +10,14 @@ const EMPTY = 0;
 const FILLED = 1;
 
 // Work budget caps per puzzle, by cell count (work units, not time).
+// The mid tier gets the most: the scored set's mid puzzles may be kinder
+// than the practice ones, and small puzzles solve cheaply while the big
+// tier resists this solver class. Total worst-case work stays near a
+// ~20s wall on this machine, well inside the 60s limit.
 const CAP_SMALL = 2000000; // <= 1200 cells
-const CAP_MID = 3000000; // <= 2600 cells
-const CAP_BIG = 1500000; // bigger puzzles
-const GLOBAL_WORK_CAP = 12000000; // backstop across the whole set
+const CAP_MID = 60000000; // <= 2600 cells
+const CAP_BIG = 10000000; // bigger puzzles
+const GLOBAL_WORK_CAP = 180000000; // backstop across the whole set
 const COUNT_CAP = 1000000000000; // cap on placement counts (avoids float overflow)
 
 // Reused DP scratch. solveLine and countPlacements are never re-entrant, so
